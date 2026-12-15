@@ -1,5 +1,7 @@
 # Project Brief — Personal Website Agent + Companion App
 
+> **Historical document.** This is the original brief the project started from. Parts of it no longer match the current setup: the agents now run on a Hetzner server instead of GitHub Actions. For the current architecture, see the [README](../README.md).
+
 ## Overview
 Build a two-part system: a full-stack AI agent that monitors and updates a personal website, and a mobile companion app to interact with it. This is a **founding stone** — architecture must be simple and extensible for future agents.
 
