@@ -1,9 +1,12 @@
 version: 2
+# Version-update PRs are paused: open-pull-requests-limit 0 stops Dependabot
+# from opening PRs. Raise the limit to re-enable.
 updates:
   - package-ecosystem: npm
     directory: /mobile
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
     groups:
       npm-all:
         patterns: ["*"]
@@ -12,6 +15,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
     groups:
       actions-all:
         patterns: ["*"]
