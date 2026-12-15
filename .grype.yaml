@@ -6,6 +6,9 @@
 # cannot resolve them without a breaking react-native downgrade (0.81 -> 0.75),
 # so they are reviewed and accepted here, and re-checked on every Expo upgrade.
 # Lower-severity findings are left visible — they do not trip `--fail-on high`.
+#
+# Keep the tar / image-size entries in sync with `allow-ghsas` in
+# .github/workflows/dependency-review.yml.
 ignore:
   - vulnerability: GHSA-96hv-2xvq-fx4p   # ws — memory-exhaustion DoS; pinned by Expo/RN, no non-breaking fix
   - vulnerability: GHSA-w7jw-789q-3m8p   # shell-quote — newline escaping in quote(); transitive @expo/* tooling
@@ -31,6 +34,10 @@ ignore:
   - { vulnerability: GHSA-qv2w-fc3h-pm27, package: { name: tar } }
   - { vulnerability: GHSA-9hmx-4f52-v64x, package: { name: tar } }
   - { vulnerability: GHSA-ffhw-4r4q-5cwv, package: { name: tar } }
+  - { vulnerability: GHSA-72fp-85cc-g945, package: { name: tar } }
+  - { vulnerability: GHSA-6wwr-g865-f46r, package: { name: tar } }
+  - { vulnerability: GHSA-98v3-7xjr-fg83, package: { name: tar } }
+  - { vulnerability: GHSA-25mm-r35j-6hgm, package: { name: tar } }
 
   # image-size — build-time only (Metro bundler reads local asset sizes; no
   # untrusted images). Fixed only in image-size 2, which metro 0.83 does not use.
