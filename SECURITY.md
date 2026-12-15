@@ -34,14 +34,15 @@ Runs on every pull request to `main`. Covers the mobile app (npm).
 
 - Runs only on pull requests.
 - Blocks merge if any new dependency introduces a HIGH or CRITICAL CVE.
+- Accepted build-time advisories (`tar` via Expo CLI, `image-size` via Metro) are listed in `allow-ghsas`, mirroring `.grype.yaml`. Keep both lists in sync.
 
 ---
 
 ## 4. Dependabot (`.github/dependabot.yml`)
 
-Keeps both package ecosystems up to date via weekly grouped PRs:
-- `npm` — `/mobile`
-- `github-actions` — `/`
+Configured for two ecosystems, `npm` (`/mobile`) and `github-actions` (`/`), with weekly grouped updates.
+
+**Paused:** `open-pull-requests-limit: 0` stops Dependabot from opening version-update PRs. Raise the limit to re-enable. Dependabot *security* update PRs are controlled separately in the GitHub repo settings.
 
 ---
 

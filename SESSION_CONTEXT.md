@@ -77,4 +77,5 @@ Units 1–2 are safe on their own: until producers exist, both columns write `NU
 - `generate_cover.py` sits in the root; it may belong to the server's blog generator. Left untouched.
 - **Mobile app not run after the dependency changes** — start it once and click through the tabs (React Navigation update) before merging.
 - `expo-doctor` reports 3 pre-existing issues: missing `expo-font` peer dependency, duplicate `expo-font`, `expo` / `expo-updates` a few patches behind SDK 54.
-- `.grype.yaml` ignores for `tar` and `image-size` — re-check on the next Expo SDK upgrade.
+- `.grype.yaml` ignores for `tar` and `image-size` — re-check on the next Expo SDK upgrade. The same IDs are in `allow-ghsas` of `dependency-review.yml`; keep both in sync.
+- Dependabot version-update PRs paused (`open-pull-requests-limit: 0`). Security-update PRs are a GitHub repo setting — check it if they should stop too.
