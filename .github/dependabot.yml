@@ -8,14 +8,6 @@ updates:
       npm-all:
         patterns: ["*"]
 
-  - package-ecosystem: pip
-    directory: /agents
-    schedule:
-      interval: weekly
-    groups:
-      pip-all:
-        patterns: ["*"]
-
   - package-ecosystem: github-actions
     directory: /
     schedule:
