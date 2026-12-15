@@ -8,7 +8,8 @@
 - **Branch:** `docs/housekeeping` (PR drafted, not yet merged). Last merged: PR #33 (`todo-list`).
 - **Focus:** idea #1 from [docs/ideas.md](docs/ideas.md) — housekeeping. Done on this branch. The blog caption & sources work (server) is still paused after Unit 2.
 - **This session:**
-  - Brainstormed ideas into [docs/ideas.md](docs/ideas.md): #1–10 from Kristijan, #11–16 added and kept. **Nothing there is accepted yet.**
+  - Brainstormed ideas into [docs/ideas.md](docs/ideas.md): #1–10 and #17 (UTCP server/client) from Kristijan, #11–16 added and kept. **Nothing there is accepted yet.**
+  - Fixed the failing SBOM check (grype): same-major `overrides` in `mobile/package.json`, React Navigation updated within v7 (drops runtime `decode-uri-component`), and documented `.grype.yaml` ignores for build-time `tar` (needs tar 8) and `image-size` (no fix). `npm audit` locally shows only those two as High. grype is not installed locally — CI on the PR is the final check.
   - Moved `PROJECT_BRIEF.md` and `TODO.md` into `docs/` and fixed all links. The root now holds only the 9 standard files.
   - Brought `README.md`, `SECURITY.md` and `.github/dependabot.yml` in line with the post-migration setup. Marked `docs/PROJECT_BRIEF.md` as a historical document.
 
@@ -74,3 +75,6 @@ Units 1–2 are safe on their own: until producers exist, both columns write `NU
 - **Lead for TODO "test CodeQL, why it is failing":** `.github/workflows/codeql.yml` still analyses `python`; with `agents/` gone that job probably has no code to scan. Confirm against the failing run's log before changing anything. Noted as a known issue in `SECURITY.md` §2.
 - **Unverified:** whether the server's `_validate_user_message()` guard survived the move (`SECURITY.md` §5).
 - `generate_cover.py` sits in the root; it may belong to the server's blog generator. Left untouched.
+- **Mobile app not run after the dependency changes** — start it once and click through the tabs (React Navigation update) before merging.
+- `expo-doctor` reports 3 pre-existing issues: missing `expo-font` peer dependency, duplicate `expo-font`, `expo` / `expo-updates` a few patches behind SDK 54.
+- `.grype.yaml` ignores for `tar` and `image-size` — re-check on the next Expo SDK upgrade.
