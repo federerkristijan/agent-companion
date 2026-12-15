@@ -4,14 +4,15 @@ How context survives between sessions for whoever works on this repo (LLM/agent 
 
 ## Files
 
-- **`session_workflow.md`** — this protocol. Rarely changes.
+- **`SESSION_WORKFLOW.md`** — this protocol. Rarely changes.
 - **`SESSION_CONTEXT.md`** — the living context store (single source of truth). Current state, in-flight work, decisions, and next steps. Updated in place — one file, always the latest.
 
 ## At session start — recover
 
 1. Read `SESSION_CONTEXT.md` **before doing anything else**.
 2. Use it to recover: current branch and focus, in-flight tasks, open decisions, and gotchas.
-3. Keep it current as the session progresses.
+3. Wait for Kristijan to define the task — never pick one from the context.
+4. Keep it current as the session progresses.
 
 ## At session end — persist
 
@@ -25,7 +26,7 @@ The context store is written/updated at PR-draft time and read again at the star
 ## `SESSION_CONTEXT.md` shape
 
 - **Snapshot** — date, branch, current focus.
-- **Project** — one-paragraph recap with pointers to `README.md` / `PROJECT_BRIEF.md`.
+- **Project** — one-paragraph recap with pointers to `README.md` / `docs/PROJECT_BRIEF.md`.
 - **In-flight work** — checklist of what's underway.
 - **Decisions / conventions** — choices made that aren't obvious from the code.
-- **Next steps** — the immediate open items for the next session.
+- **Next steps** — open items for the next session, for reference only — never a chosen or default task.

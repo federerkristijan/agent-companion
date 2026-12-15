@@ -1,31 +1,32 @@
 # Security
 
+> The agents now run on a separate server repo (Hetzner). This file covers **this repo only**: the mobile app, the Supabase Edge Functions and the GitHub workflows.
+
 ## 1. SBOM Pipeline (`.github/workflows/sbom.yml`)
 
-Runs on every push and pull request to `main`. Covers both the mobile app (npm) and the Python agents separately.
+Runs on every pull request to `main`. Covers the mobile app (npm).
 
 | Step | Tool | What it does |
 |---|---|---|
-| Generate SBOM | [syft](https://github.com/anchore/syft) via `anchore/sbom-action` | Produces a CycloneDX JSON bill of materials |
-| Vulnerability scan | [grype](https://github.com/anchore/grype) | Scans SBOM, fails on HIGH+ |
-| npm audit | npm built-in | Audits production deps only (`--omit=dev --audit-level=high`) |
-| pip-audit | [pip-audit](https://github.com/pypa/pip-audit) | Audits Python agent dependencies |
+| Generate SBOM | [syft](https://github.com/anchore/syft) via `anchore/sbom-action` | Produces a CycloneDX JSON bill of materials for `mobile/` |
+| Vulnerability scan | [grype](https://github.com/anchore/grype) | Scans the SBOM, fails on HIGH+ |
+| npm audit | npm built-in | Audits production deps only (`--omit=dev --audit-level=high`); non-blocking (`continue-on-error`) |
 | Secret scan | [trufflehog](https://github.com/trufflesecurity/trufflehog) | Detects verified secrets committed to the repo |
-| Upload artifacts | `actions/upload-artifact` | Saves `sbom-npm.cdx.json` and `sbom-python.cdx.json` |
+| Upload artifacts | `actions/upload-artifact` | Saves `sbom-npm.cdx.json` |
 
 **Key decisions:**
 - Grype installed directly via install script — gives human-readable table output in CI logs.
 - `npm audit --omit=dev` — dev tooling vulnerabilities are not runtime risk.
-- pip-audit runs against a frozen `uv export` snapshot to match what actually ships.
-- All reports uploaded as artifacts even on failure (`if: always()`).
+- The SBOM is uploaded as an artifact even on failure (`if: always()`).
 
 ---
 
 ## 2. CodeQL (`.github/workflows/codeql.yml`)
 
-- Runs on push/PR to `main` and weekly (Monday 09:00 UTC).
-- Languages: `javascript-typescript` (mobile) and `python` (agents).
+- Runs on PRs to `main` and weekly (Monday 09:00 UTC).
+- Languages: `javascript-typescript` (mobile, Edge Functions).
 - Catches injection, insecure patterns, and common OWASP issues via static analysis.
+- **Known issue:** the workflow still lists `python`, but the Python agents have moved to the server repo. Tracked in `docs/TODO.md` ("test CodeQL, why it is failing").
 
 ---
 
@@ -33,39 +34,32 @@ Runs on every push and pull request to `main`. Covers both the mobile app (npm) 
 
 - Runs only on pull requests.
 - Blocks merge if any new dependency introduces a HIGH or CRITICAL CVE.
+- Accepted build-time advisories (`tar` via Expo CLI, `image-size` via Metro) are listed in `allow-ghsas`, mirroring `.grype.yaml`. Keep both lists in sync.
 
 ---
 
-## 4. OpenSSF Scorecard (`.github/workflows/scorecard.yml`)
+## 4. Dependabot (`.github/dependabot.yml`)
 
-- Runs weekly and on push to `main`.
-- Scores the repo against OpenSSF security best practices.
-- Results uploaded to GitHub Security tab as SARIF.
+Configured for two ecosystems, `npm` (`/mobile`) and `github-actions` (`/`), with weekly grouped updates.
 
----
-
-## 5. Dependabot (`.github/dependabot.yml`)
-
-Keeps all three package ecosystems up to date via weekly PRs:
-- `npm` — `/mobile`
-- `pip` — `/agents`
-- `github-actions` — `/`
+**Paused:** `open-pull-requests-limit: 0` stops Dependabot from opening version-update PRs. Raise the limit to re-enable. Dependabot *security* update PRs are controlled separately in the GitHub repo settings.
 
 ---
 
-## 6. Prompt Injection Guard (`agents/tasks/blog_agent.py`)
+## 5. Prompt Injection Guard (`supabase/functions/chat-router/index.ts`)
 
-`user_message` is received from a GitHub Actions `workflow_dispatch` input and passed directly to an LLM. Before invoking the graph, `_validate_user_message()` rejects:
+Every user chat message passes through `chat-router` before it reaches an LLM. It rejects:
 
-- Messages exceeding 4 000 characters
-- Common injection phrases (`ignore previous instructions`, `you are now`, `forget your`, etc.)
-- Null bytes and ANSI escape sequences
+- Messages longer than 4 000 characters
+- Common injection phrases (`ignore previous instructions`, `forget your`, `you are now`, `new instructions:`, `system prompt`, `disregard …`), matched by `INJECTION_RE`
 
-If validation fails, the workflow exits with a `ValueError` before any LLM call is made.
+Rejected messages never reach the LLM or the `agent_jobs` queue.
+
+The server worker had its own guard (`_validate_user_message()`) before the migration. Whether it still exists on the server has not been verified.
 
 ---
 
-## 7. Workflow Hardening
+## 6. Workflow Hardening
 
 Every workflow follows these rules:
 
@@ -87,7 +81,7 @@ jobs:
 
 ---
 
-## 8. GitHub Settings (manual, per repo)
+## 7. GitHub Settings (manual, per repo)
 
 - **Secret scanning** — Settings → Security → Secret scanning → Enable
 - **Push protection** — Settings → Security → Secret scanning → Push protection → Enable
@@ -97,8 +91,8 @@ jobs:
 
 ## Checklist for onboarding a new contributor
 
-- [ ] Copy `.github/workflows/sbom.yml`, `codeql.yml`, `dependency-review.yml`, `scorecard.yml`
+- [ ] Copy `.github/workflows/sbom.yml`, `codeql.yml`, `dependency-review.yml`
 - [ ] Copy `.github/dependabot.yml`
 - [ ] Enable secret scanning + push protection in GitHub repo settings
 - [ ] Set branch protection requiring SBOM and dependency-review checks
-- [ ] Ensure all `workflow_dispatch` inputs that reach an LLM are validated with `_validate_user_message()`
+- [ ] Ensure every user input that reaches an LLM passes an injection guard (see §5)

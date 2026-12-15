@@ -11,7 +11,7 @@ Please read our [Code of Conduct](CODE_OF_CONDUCT.md) first — it applies to al
 3. Install dependencies for the area you're working on:
    - **Mobile app** (`mobile/`) — [Expo](https://expo.dev) / React Native: `npm install`
    - **Supabase edge functions** (`supabase/functions/`) — [Deno](https://deno.com)
-4. See [README.md](README.md) and [PROJECT_BRIEF.md](PROJECT_BRIEF.md) for the architecture, Supabase setup, and required environment variables.
+4. See [README.md](README.md) and [PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md) for the architecture, Supabase setup, and required environment variables.
 
 ## Making changes
 

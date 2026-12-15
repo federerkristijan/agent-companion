@@ -13,9 +13,9 @@
     "@expo/vector-icons": "^15.0.3",
     "@react-native-async-storage/async-storage": "^2.2.0",
     "@react-native-google-signin/google-signin": "^16.1.2",
-    "@react-navigation/bottom-tabs": "^7.15.9",
-    "@react-navigation/native": "^7.2.2",
-    "@react-navigation/native-stack": "^7.15.1",
+    "@react-navigation/bottom-tabs": "^7.22.1",
+    "@react-navigation/native": "^7.5.3",
+    "@react-navigation/native-stack": "^7.21.2",
     "@supabase/supabase-js": "^2.103.0",
     "expo": "~54.0.33",
     "expo-auth-session": "~7.0.11",
@@ -38,8 +38,26 @@
     "typescript": "~5.9.2"
   },
   "overrides": {
-    "@xmldom/xmldom": "^0.8.13",
-    "postcss": "^8.5.10"
+    "@xmldom/xmldom@^0.8": "^0.8.15",
+    "brace-expansion@^1": "^1.1.21",
+    "brace-expansion@^2": "^2.1.7",
+    "brace-expansion@^5": "^5.0.12",
+    "browserslist@^4": "^4.28.7",
+    "compression@^1": "^1.8.2",
+    "cross-spawn@^7": "^7.1.1",
+    "fast-uri@^3": "^3.1.9",
+    "js-yaml@^3": "^3.15.2",
+    "js-yaml@^4": "^4.3.2",
+    "nanoid@^3": "^3.3.18",
+    "node-forge@^1": "^1.4.4",
+    "postcss@^8": "^8.5.23",
+    "shell-quote@^1": "^1.9.0",
+    "source-map-js@^1": "^1.2.2",
+    "tar@^7": "^7.5.24",
+    "undici@^6": "^6.29.1",
+    "ws@^6": "^6.2.7",
+    "ws@^7": "^7.5.14",
+    "ws@^8": "^8.23.0"
   },
   "private": true
 }
