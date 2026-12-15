@@ -1,8 +1,11 @@
+# TODO
+
 ## Hetzner server connection
 
 - [x] migration agents to opt/agent-companion-api
 - [x] connect server to supabase DB
 - [ ] test the connection agents-android app
+- [x] clean up after the migration — `SECURITY.md`, `README.md` and `.github/dependabot.yml` still reference `agents/` / GitHub Actions (details in `SESSION_CONTEXT.md`)
 
 ## Agents features
 
