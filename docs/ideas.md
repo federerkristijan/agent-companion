@@ -103,3 +103,8 @@ Sizes: **S** = one session · **M** = a few sessions · **L** = a multi-week pro
 ### 16. Case-study page on kf-portfolio · S
 
 - Architecture, governance and security of this project.
+
+### 17. UTCP server and client · M–L
+
+- Universal Tool Calling Protocol: an alternative to MCP. Tools describe how to call them directly (HTTP, CLI, …), with no wrapper server in between.
+- A UTCP server exposes the companion's tools; a UTCP client lets agents call them.
